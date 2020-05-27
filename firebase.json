@@ -1,0 +1,19 @@
+{
+  "hosting": [
+    {
+      "target": "Connect-firebase-with-angular",
+      "public": "dist/Connect-firebase-with-angular",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ]
+    }
+  ]
+}
