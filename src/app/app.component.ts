@@ -23,19 +23,20 @@ export class AppComponent {
 
   createForm() {
     this.loginForm = this.fb.group({
-      email: ['', Validators.required ],
+      email: ['pepe.admin@myemail.com', Validators.required ],
       password: ['', Validators.required]
     });
   }
 
-  tryGoogleLogin(){
+  tryGoogleLogin() {
     this.authService.doGoogleLogin()
     .then(res => {
       this.router.navigate(['/user']);
-    })
+    });
   }
 
   tryLogin(value: { email: string; password: string; }) {
+    // window.alert(value.email + 'xx');
     this.authService.doLogin(value)
     .then(res => {
       this.router.navigate(['/user']);

@@ -29,12 +29,32 @@ export class AuthService {
     });
   }
 
+  doRegister(value: { email: string; password: string; }) {
+    return new Promise<any>((resolve, reject) => {
+      firebase.auth().createUserWithEmailAndPassword(value.email, value.password)
+      .then(res => {
+        resolve(res);
+      }, err => reject(err));
+    });
+  }
+
   doLogin(value: { email: string; password: string; }) {
     return new Promise<any>((resolve, reject) => {
       firebase.auth().signInWithEmailAndPassword(value.email, value.password)
       .then(res => {
         resolve(res);
       }, err => reject(err));
+    });
+  }
+
+  doLogout() {
+    return new Promise((resolve, reject) => {
+      if (firebase.auth().currentUser) {
+        this.afAuth.auth.signOut();
+        resolve();
+      } else {
+        reject();
+      }
     });
   }
   // signup(email: string, password: string) {
