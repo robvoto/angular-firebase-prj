@@ -1,0 +1,48 @@
+1 New angular project (Eclipse with CODEMIX)
+2 Add environment from firebase (configure firebase authentication)
+  firebaseConfig: {
+    apiKey: 'AIzaSyCSRDk8CIPK-oNeh7-Xu6glbteCIxTDzYE',
+    authDomain: 'angular-log-prj.firebaseapp.com',
+    databaseURL: 'https://angular-log-prj.firebaseio.com',
+    projectId: 'angular-log-prj',
+    storageBucket: 'angular-log-prj.appspot.com',
+    messagingSenderId: '296206362986',
+    appId: '1:296206362986:web:175f1ebe6a619dd1ec9d13',
+    measurementId: 'G-85HJB7PLYP'
+  }
+};
+3 Add firebase packages. ng add @angular/fire (old: npm install firebase @angular/fire)
+4 Add auth service: ng generate service services/auth
+5 Add to app.modules.ts
+
+import { environment } from '../environments/environment';
+
+import { AngularFireModule } from '@angular/fire';
+import { AngularFireAuthModule } from '@angular/fire/auth';
+import { AngularFireDatabaseModule } from '@angular/fire/database';
+
+AngularFireModule.initializeApp(environment.firebaseConfig, 'angular-auth-firebase'),
+AngularFireDatabaseModule,
+AngularFireAuthModule
+
+Add AUTH service
+providers: [AuthService],
+
+6 Enable auth services in firebase (ej. Google)
+
+7 Add routing to the project
+ng generate module app-routing --flat --module=app
+configure: https://angular.io/tutorial/toh-pt5
+
+
+--------- GIT ------------
+git init
+git add README.md
+git config --global user.email "rob.voto.au@gmail.com"
+git config --global user.name "hernanvoto"
+git commit -m "first commit"
+git remote add origin https://github.com/hernanvoto/angular-firebase-prj.git
+git push -u origin master
+
+----- Trim Angular ------
+https://github.com/anein/angular2-trim-directive
