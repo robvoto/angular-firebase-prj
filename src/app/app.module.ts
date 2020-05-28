@@ -15,11 +15,13 @@ import { UserComponent } from './user/user.component';
 // import { RouterModule } from '@angular/router';
 // import { rootRouterConfig } from './app.routes';
 import { AppRoutingModule } from './app-routing.module';
+import { LoginComponent } from './login/login.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    UserComponent
+    UserComponent,
+    LoginComponent
   ],
   imports: [
     BrowserModule,
