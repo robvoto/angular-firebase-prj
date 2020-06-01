@@ -46,14 +46,18 @@ export class AuthService {
     });
   }
 
-  async doRegister(value: { email: string; password: string; }) {
-    firebase.auth().createUserWithEmailAndPassword(value.email, value.password)
+  doRegister(value: { email: string; password: string; }) {
+    return new Promise((resolve, reject) => {
+      firebase.auth().createUserWithEmailAndPassword(value.email, value.password)
       .then(result => {
         this.sendVerificationMail();
         console.log('Success!', value);
+        resolve(result);
       }, err => {
-        console.log('Something went wrong:', err.message);
-      });
+         console.log('Something went wrong:', err.message);
+         reject(err);
+      })
+    });
   }
 
   async doLogin(value: { email: string; password: string; }) {

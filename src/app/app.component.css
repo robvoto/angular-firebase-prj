@@ -1,2 +1,10 @@
 /* Mine */
  
+.errorMessage {
+  margin-top: 8px;
+  color: red;
+  display: flex;
+  align-items: center;
+  line-height: 20px;
+
+}

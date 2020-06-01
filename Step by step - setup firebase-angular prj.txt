@@ -46,3 +46,22 @@ git push -u origin master
 
 ----- Trim Angular ------
 https://github.com/anein/angular2-trim-directive
+
+
+---------- BOOTSTRAP -----------
+Finally, open the angular.json file and add the file paths of Bootstrap CSS and JS files as well as jQuery to the styles and scripts arrays under the build target:
+$ npm install --save bootstrap jquery
+
+"architect": {
+  "build": {
+    [...], 
+    "styles": [
+      "src/styles.css", 
+        "node_modules/bootstrap/dist/css/bootstrap.min.css"
+      ],
+      "scripts": [
+        "node_modules/jquery/dist/jquery.min.js",
+        "node_modules/bootstrap/dist/js/bootstrap.min.js"
+      ]
+    },
+	
