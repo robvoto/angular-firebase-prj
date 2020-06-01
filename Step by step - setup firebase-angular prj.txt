@@ -29,10 +29,16 @@ Add AUTH service
 providers: [AuthService],
 
 6 Enable auth services in firebase (ej. Google)
+https://itnext.io/step-by-step-complete-firebase-authentication-in-angular-2-97ca73b8eb32
 
 7 Add routing to the project
 ng generate module app-routing --flat --module=app
 configure: https://angular.io/tutorial/toh-pt5
+
+8 Auth Guard in  app-routing.module.ts
+- ng generate guard /guard/auth
+- import { AuthGuard } from "../guard/auth.guard";
+- more info: https://www.positronx.io/full-angular-7-firebase-authentication-system/
 
 
 --------- GIT ------------
@@ -43,9 +49,6 @@ git config --global user.name "hernanvoto"
 git commit -m "first commit"
 git remote add origin https://github.com/hernanvoto/angular-firebase-prj.git
 git push -u origin master
-
------ Trim Angular ------
-https://github.com/anein/angular2-trim-directive
 
 
 ---------- BOOTSTRAP -----------

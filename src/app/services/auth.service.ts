@@ -8,42 +8,53 @@ import * as firebase from 'firebase/app';
 @Injectable({
   providedIn: 'root'
 })
+
 export class AuthService {
-  // user: firebase.User; // Save logged in user data
+  userData: firebase.User; // Save logged in user data
 
   constructor(
     // public afs: AngularFirestore,   // Inject Firestore service
     public afAuth: AngularFireAuth,// Inject Firebase auth service
-    private router: Router
-    // public ngZone: NgZone // NgZone service to remove outside scope warning
+    private router: Router    // public ngZone: NgZone // NgZone service to remove outside scope warning
   ) {
+
     /* Saving user data in localstorage when
     logged in and setting up null when logged out */
+
     this.afAuth.authState.subscribe(user => {
       if (user) {
-        // this.user = user; alert('AuthService constr' + user.email);
-        localStorage.setItem('user', JSON.stringify(user));
+        this.userData = user;
+        localStorage.setItem('user', JSON.stringify(this.userData));
       } else {
         localStorage.setItem('user', null);
       }
     })
   }
 
-  doGoogleLogin() {
-    return new Promise<any>((resolve, reject) => {
-      const provider = new firebase.auth.GoogleAuthProvider();
+  /******************************************** REGISTRATION ********************************************************/
+  doFacebookAuth() {
+    const fbProvider = new firebase.auth.FacebookAuthProvider();
+    return this.authLogin(fbProvider);
+  }
 
-      provider.addScope('profile');
-      provider.addScope('email');
+  doGitHubAuth() {
+    const githubProvider = new firebase.auth.GithubAuthProvider();
+    githubProvider.addScope('repo');
+    return this.authLogin(githubProvider);
+  }
+
+   // Auth logic to run auth providers
+  private authLogin(provider: firebase.auth.AuthProvider) {
+    return new Promise((resolve, reject) => {
       this.afAuth.auth
       .signInWithPopup(provider)
       .then(res => {
-        resolve(res);
-      }, err => {
-        console.log(err);
-        reject(err);
+        resolve(res); },
+        err => {
+          console.log(err);
+          reject(err);
+        });
       });
-    });
   }
 
   doRegister(value: { email: string; password: string; }) {
@@ -60,6 +71,7 @@ export class AuthService {
     });
   }
 
+  /******************************************** LOGIN ********************************************************/
   async doLogin(value: { email: string; password: string; }) {
     return new Promise<any>((resolve, reject) => {
       firebase.auth().signInWithEmailAndPassword(value.email, value.password)
@@ -67,6 +79,14 @@ export class AuthService {
         resolve(result);
       }, err => reject(err));
     });
+  }
+
+  doGoogleLogin() {
+    const googleProvider = new firebase.auth.GoogleAuthProvider();
+    googleProvider.addScope('profile');
+    googleProvider.addScope('email');
+
+    return this.authLogin(googleProvider);
   }
 
   async doLogout() {
@@ -81,7 +101,7 @@ export class AuthService {
   }
 
     // Send email verfificaiton when new user sign up
-  private async sendVerificationMail() {
+  async sendVerificationMail() {
     return this.afAuth.auth.currentUser.sendEmailVerification()
     .then(() => {
       this.router.navigate(['verify-email-address']);
@@ -91,5 +111,15 @@ export class AuthService {
   get isLoggedIn(): boolean {
     const  user  =  JSON.parse(localStorage.getItem('user'));
     return (user !== null && user.emailVerified !== false) ? true : false;
+  }
+
+    // Reset Forggot password
+  async forgotPassword(passwordResetEmail: string) {
+    return this.afAuth.auth.sendPasswordResetEmail(passwordResetEmail)
+    .then(() => {
+      window.alert('Password reset email sent, check your inbox.');
+    }).catch((error) => {
+      window.alert(error)
+    })
   }
 }
