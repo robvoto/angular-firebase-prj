@@ -53,7 +53,7 @@ export class AuthService {
       .then(res => {
         // alert('authLogin Success!');
         // this.userData = this.afAuth.auth.currentUser;
-        console.log('authLogin Success!', res);
+        console.log('AuthLogin success!', res);
         resolve(res);
       },
       err => {
@@ -68,10 +68,10 @@ export class AuthService {
        firebase.auth().createUserWithEmailAndPassword(value.email, value.password)
       .then(result => {
         this.sendVerificationMail();
-        console.log('Success!', value);
+        console.log('Registration Success!', value.email);
         resolve(result);
       }, err => {
-         console.log('Something went wrong:', err.message);
+         console.log('Registration: Something went wrong:', err.message);
          reject(err);
       })
     });
@@ -82,8 +82,9 @@ export class AuthService {
     return await new Promise<any>((resolve, reject) => {
       firebase.auth().signInWithEmailAndPassword(value.email, value.password)
       .then(result => {
+        console.log('Login Success!', value.email);
         // this.userData = this.afAuth.auth.currentUser;
-        // alert('y' + this.userData); 
+        // alert('y' + this.userData);
         // localStorage.setItem('user', JSON.stringify(this.userData));
         resolve(result);
       }, err => {
@@ -103,8 +104,7 @@ export class AuthService {
   async doLogout() {
     await this.afAuth.auth.signOut()
       .then((res: any) => {
-        // this.location.back();
-        localStorage.removeItem('user');
+        // this.location.back(); localStorage.removeItem('user');
         this.router.navigate(['login']);
       }, (error: any) => {
         console.log('Logout error', error);

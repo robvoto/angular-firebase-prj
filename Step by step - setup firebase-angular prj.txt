@@ -1,3 +1,5 @@
+guide: https://www.positronx.io/full-angular-7-firebase-authentication-system/
+
 1 New angular project (Eclipse with CODEMIX)
 2 Add environment from firebase (configure firebase authentication)
   firebaseConfig: {
