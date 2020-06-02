@@ -111,7 +111,18 @@ export class AuthService {
       });
   }
 
-    // Send email verfificaiton when new user sign up
+  /******************************************** MISC ********************************************************/
+  get isEmailVerified(): boolean {
+    const user = this.afAuth.auth.currentUser;
+
+    if (user !== null) {
+      return user.emailVerified;
+    }
+
+    return false;
+  }
+
+  // Send email verification when new user sign up
   async sendVerificationMail() {
     return this.afAuth.auth.currentUser.sendEmailVerification()
     .then(() => {
@@ -122,8 +133,6 @@ export class AuthService {
   get isLoggedIn(): boolean {
     // const user = JSON.parse(localStorage.getItem('user'));
     const user = this.afAuth.auth.currentUser;
-    console.log('isLoggedIn user: ' + user);
-    // console.log('isLoggedIn user emailVerified:' + user.emailVerified);
     return (user !== null && user.emailVerified !== false) ? true : false;
   }
 
