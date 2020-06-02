@@ -18,10 +18,8 @@ export class UserComponent implements OnInit {
     ) { }
 
   ngOnInit(): void {
-    // var user = firebase.auth().currentUser; alert(user);
-    // alert('user ' + localStorage.getItem('user'));
-    //this.user = JSON.parse(localStorage.getItem('user'));
-      this.user = this.authService.afAuth.auth.currentUser;
+    // this.user = JSON.parse(localStorage.getItem('user'));
+    this.user = this.authService.getCurrentUser;
   }
 
   logout() {
