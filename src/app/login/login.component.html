@@ -1,0 +1,36 @@
+  <h2 class="popover-header">Welcome to {{title}}</h2>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4">
+        <form [formGroup]="loginForm">
+          <div>
+            <label>Email address</label>
+            <input type="email" formControlName="email" class="form-control mb-1" placeholder="Email" required autofocus>
+          </div>
+          <div>  
+            <label>Password</label>
+            <input type="password" formControlName="password" class="form-control" placeholder="Password" required>
+            <br/>
+            <label class="errorMessage">{{errorMessage}}</label>
+          </div>
+          <div>
+            <button type="submit" (click)="tryLogin(loginForm.value)" class="button btn-block ">Login</button>
+            <br/>
+          </div>
+          <div>
+            <button type="submit" (click)="tryGoogleLogin()" class="button btn-block btn-danger">Login with Google</button>
+            <br/><br/>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <div class="row">
+      <p>No account yet? <a href="/register">Create an account</a></p>
+    </div>
+    <div class="row">
+      <div class="forgotPassword">
+        <span routerLink="/forgot-password">Forgot Password?</span>
+    </div>
+</div>
