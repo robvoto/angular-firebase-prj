@@ -32,6 +32,17 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  /** ToDo: merge with tryGoogleLogin*/
+  async tryFacebookLogin() {
+    await this.authService.doFacebookLogin()
+    .then(res => {
+      this.router.navigate(['/user']);
+    }, err => {
+      console.log(err);
+      this.errorMessage = err.message;
+    });
+  }
+
   async tryGoogleLogin() {
     await this.authService.doGoogleLogin()
     .then(res => {

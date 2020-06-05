@@ -20,11 +20,10 @@ export const environment = {
     projectId: 'skillztap-app',
     storageBucket: 'skillztap-app.appspot.com',
     messagingSenderId: '536044738796',
-    appId: '1:536044738796:web:9ca5013d4a089d34206dc9',
-    measurementId: 'G-K1ZJNB1Z6T'
+    appId: '1:536044738796:web:f24d202a8a292f57206dc9',
+    measurementId: "G-3L69TL7WKK"
   }
 };
-
 
 /*
  * For easier debugging in development mode, you can import the following file

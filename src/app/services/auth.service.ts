@@ -30,23 +30,12 @@ export class AuthService {
     // })
   }
 
-  get getCurrentUser(): firebase.User {
+  public get currentUser(): firebase.User {
     return this.afAuth.auth.currentUser;
   }
 
   /******************************************** REGISTRATION ********************************************************/
-  doFacebookAuth() {
-    const fbProvider = new firebase.auth.FacebookAuthProvider();
-    return this.authLogin(fbProvider);
-  }
-
-  doGitHubAuth() {
-    const githubProvider = new firebase.auth.GithubAuthProvider();
-    githubProvider.addScope('repo');
-    return this.authLogin(githubProvider);
-  }
-
-   // Auth logic to run auth providers
+  // Auth logic to run auth providers
   private authLogin(provider: firebase.auth.AuthProvider) {
     return new Promise((resolve, reject) => {
       this.afAuth.auth.signInWithPopup(provider)
@@ -91,6 +80,17 @@ export class AuthService {
         reject(err);
       });
     });
+  }
+
+  doGitHubLogin() {
+    const githubProvider = new firebase.auth.GithubAuthProvider();
+    githubProvider.addScope('repo');
+    return this.authLogin(githubProvider);
+  }
+
+  async doFacebookLogin() {
+    const fbProvider = new firebase.auth.FacebookAuthProvider();
+    return await this.authLogin(fbProvider);
   }
 
   async doGoogleLogin() {

@@ -19,7 +19,7 @@ export class UserComponent implements OnInit {
 
   ngOnInit(): void {
     // this.user = JSON.parse(localStorage.getItem('user'));
-    this.user = this.authService.getCurrentUser;
+    this.user = this.authService.currentUser;
   }
 
   logout() {

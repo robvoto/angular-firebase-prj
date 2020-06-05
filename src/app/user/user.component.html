@@ -1,4 +1,11 @@
 <h1>Logged User Page</h1>
-{{user.email}}
+<div>
+    <p>Looged User: {{user.email}}</p> 
+    <p>U: {{user.uid}}</p> 
+</div>
+<div>
+    <span>><span class="redirect" routerLink="/dashboard">Dashboard page</span></span>
+</div>
 <div>
     <button (click)="logout()" class="btn">Logout</button>
+</div>

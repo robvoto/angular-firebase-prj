@@ -39,7 +39,14 @@ export class RegisterComponent implements OnInit {
   }
 
   tryFacebookRegistration() {
-    this.authService.doFacebookAuth();
+    this.authService.doFacebookLogin()
+    .then(res => {
+      console.log(res);
+      this.router.navigate(['/user']);
+    }, err => {
+      console.log(err);
+      this.errorMessage = err.message;
+    });
   }
 
   async tryGoogleRegistration() {
@@ -58,9 +65,9 @@ export class RegisterComponent implements OnInit {
     });
   }
 
-  tryGithubRegistration() {
-    this.authService.doGitHubAuth();
-  }
+  // tryGithubRegistration() {
+  //   this.authService.doGitHubAuth();
+  // }
 
   ngOnInit() {
   }
