@@ -27,7 +27,7 @@ export class LoginComponent implements OnInit {
 
   createForm() {
     this.loginForm = this.fb.group({
-      email: ['rob.voto.au@gmail.com', Validators.required ],
+      email: ['', Validators.required ],
       password: ['', Validators.required]
     });
   }

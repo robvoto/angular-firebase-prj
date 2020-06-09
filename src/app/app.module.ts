@@ -1,20 +1,27 @@
+//Angular
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import { AppComponent } from './app.component';
-
+//Environment
 import { environment } from '../environments/environment';
 
+//Angular Firebase
 import { AngularFireModule } from '@angular/fire';
 import { AngularFireAuthModule } from '@angular/fire/auth';
-import { AngularFireDatabaseModule } from '@angular/fire/database';
-import { AuthService } from './services/auth.service';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { UserComponent } from './user/user.component';
+import { AngularFirestoreModule } from "@angular/fire/firestore";
 
-// import { RouterModule } from '@angular/router';
-// import { rootRouterConfig } from './app.routes';
+//Services
+import { AuthService } from './services/auth.service';
+import { CompetitionService } from './services/competition.service';
+
+// Routing
 import { AppRoutingModule } from './app-routing.module';
+
+//Components
+import { AppComponent } from './app.component';
+
+import { UserComponent } from './user/user.component'; 
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
@@ -34,15 +41,14 @@ import { DashboardComponent } from './dashboard/dashboard.component';
   imports: [
     BrowserModule,
     FormsModule,
-    ReactiveFormsModule,
-    // RouterModule.forRoot(rootRouterConfig, { useHash: false }),
+    ReactiveFormsModule, 
 
     AngularFireModule.initializeApp(environment.firebaseConfig),
-    AngularFireDatabaseModule,
     AngularFireAuthModule,
+    AngularFirestoreModule,
     AppRoutingModule
   ],
-  providers: [AuthService],
+  providers: [AuthService, CompetitionService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

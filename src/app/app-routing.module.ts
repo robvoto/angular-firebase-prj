@@ -10,7 +10,7 @@ import { AuthGuard } from './guard/auth.guard';
 
 // put canActivate: [AuthGuard] on pages we don't users to navigate to if not logged in
 const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: 'user', component: UserComponent, canActivate: [AuthGuard]},
   { path: 'login', component: LoginComponent},
   { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard]},

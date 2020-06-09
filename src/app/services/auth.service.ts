@@ -10,15 +10,17 @@ import * as firebase from 'firebase/app';
 })
 
 export class AuthService {
-  //  userData: firebase.User; // Save logged in user data
+  // userData: firebase.User; // Save logged in user data
 
-  constructor(
-    // public afs: AngularFirestore,   // Inject Firestore service
+  constructor(    
     public afAuth: AngularFireAuth, // Inject Firebase auth service
-    private router: Router // public ngZone: NgZone // NgZone service to remove outside scope warning
+    private router: Router
+    // public ngZone: NgZone // NgZone service to remove outside scope warning
   ) {
-    /* Saving user data in localstorage when
-    logged in and setting up null when logged out */
+    /* *********  THIS IS IN EVERY EXAMPLE ON THE NET but it didn't work for me.
+     The storate always got updated too late. So instead I use  afAuth.auth.currentUser; ************ /
+
+    /* Saving user data in localstorage when logged in and setting up null when logged out */
     // this.afAuth.authState.subscribe(user => {
     //   if (user) {
     //     alert('subscribe' + user);
@@ -42,7 +44,7 @@ export class AuthService {
       .then(res => {
         // alert('authLogin Success!');
         // this.userData = this.afAuth.auth.currentUser;
-        console.log('AuthLogin success!', res);
+        console.log('AuthLogin success!', res.user.email);
         resolve(res);
       },
       err => {
@@ -95,6 +97,7 @@ export class AuthService {
 
   async doGoogleLogin() {
     const googleProvider = new firebase.auth.GoogleAuthProvider();
+    //: Specify additional OAuth 2.0 scopes that you want to request from the authentication provider. To add a scope, call addScope. 
     googleProvider.addScope('profile');
     googleProvider.addScope('email');
 
@@ -103,8 +106,8 @@ export class AuthService {
 
   async doLogout() {
     await this.afAuth.auth.signOut()
-      .then((res: any) => {
-        // this.location.back(); localStorage.removeItem('user');
+      .then((res: any) => {   // this.location.back(); localStorage.removeItem('user');
+        console.log('Logging user out...');
         this.router.navigate(['login']);
       }, (error: any) => {
         console.log('Logout error', error);

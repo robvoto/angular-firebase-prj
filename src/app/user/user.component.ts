@@ -1,8 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../services/auth.service';
-// import { Location } from '@angular/common';
-// import { Router } from '@angular/router';
-// import { User } from '../services/user';
 
 @Component({
   selector: 'app-user',

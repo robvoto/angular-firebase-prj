@@ -1,11 +1,23 @@
-<h1>Logged User Page</h1>
-<div>
-    <p>Looged User: {{user.email}}</p> 
-    <p>U: {{user.uid}}</p> 
-</div>
-<div>
-    <span>><span class="redirect" routerLink="/dashboard">Dashboard page</span></span>
-</div>
-<div>
-    <button (click)="logout()" class="btn">Logout</button>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand text-light">Logged User Page</a>
+</nav>
+
+<div class="container-fluid pt-3">
+    <div class="row">
+        <div class="col-sm">
+            <p>Looged User: {{user.email}}</p>
+            <p>Uid: {{user.uid}}</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm mb-3">
+            <span>Click to go to><span class="redirect" routerLink="/dashboard">Dashboard page</span></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm">
+            <span><button (click)="logout()" class="">Click to> Logout</button></span>
+        </div>
+    </div>
 </div>

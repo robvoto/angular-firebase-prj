@@ -11,15 +11,17 @@ import {environment} from '../../environments/environment';
 // import 'rxjs/add/observable/of';
 // import { Observable } from 'rxjs/Rx';
 
+  const goodUser = { //Hernan's USER
+    isAnonymous: false,
+    email: 'thewriter30@gmail.com',
+    uid: 'pr5r7Ax8EMf8dhZAstgC8JTyXx53'
+  } as firebase.User;
+  
+
 describe('LoginComponent', () => {
   let component: LoginComponent;
   let fixture: ComponentFixture<LoginComponent>;
 
-  // const authState = {
-  //   isAnonymous: true,
-  //   uid: '17WvU2Vj58SnTz8v7EqyYYb0WRc2'
-  // } as firebase.User;
-  
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [ LoginComponent ],
@@ -29,7 +31,6 @@ describe('LoginComponent', () => {
         AngularFireModule.initializeApp(environment.firebaseConfig)
     ],
     providers: [ 
-      // { provider: AngularFireAuth, useValue: mockAngularFireAuth },
       AngularFireAuth,
       AuthService
     ]
@@ -40,11 +41,10 @@ describe('LoginComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(LoginComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
-     
+    fixture.detectChanges();  
   });
 
-  it('should create', () => {
+  it('should create component', () => {
     expect(component).toBeTruthy();
   });
 
@@ -53,11 +53,11 @@ describe('LoginComponent', () => {
     const app = fixture.debugElement.componentInstance;
     expect(app.title).toEqual('Connect-firebase-with-angular');
   });
-
-  // it('.currentUser should be anonymous', inject([ AuthService ], (service: AuthService) => {
-  //   Reflect.set(service, 'authState', authState);
-
-  //   expect(service.currentUser).toBe(authState);
-  // }));
  
+  it('Should start a Google login sign in window', async( inject([ AuthService ], (authService: AuthService) => {
+    const fixture = TestBed.createComponent(LoginComponent);
+    const app = fixture.debugElement.componentInstance;
+    expect(app.tryGoogleLogin()).toBeTruthy();
+  })));    
+    
 });

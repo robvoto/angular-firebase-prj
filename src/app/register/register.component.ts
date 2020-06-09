@@ -22,7 +22,7 @@ export class RegisterComponent implements OnInit {
 
   createForm() {
     this.registerForm = this.fb.group({
-      email: ['rob.voto.au@gmail.com', Validators.required ],
+      email: ['', Validators.required ],
       password: ['', Validators.required]
     });
   }
@@ -52,11 +52,7 @@ export class RegisterComponent implements OnInit {
   async tryGoogleRegistration() {
     return await this.authService.doGoogleLogin()
     .then(res => {
-      console.log(res);
-      alert('tryGoogleRegistration ok');
-      //  this.ngZone.run(() => {
-      //     this.router.navigate(['dashboard']);
-      //   })
+      console.log('tryGoogleRegistration ok: ' + res);
       this.router.navigate(['/user']);
     }, err => {
       console.log(err);
